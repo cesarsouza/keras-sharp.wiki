@@ -12,7 +12,7 @@ As you can see, this is a link to the original Keras project. Now, please select
 
 As you might be able to see, the function should look like this:
 
-```
+```python
 def zeros(shape, dtype=None, name=None):
     """Instantiates an all-zeros variable and returns it.
     # Arguments
@@ -41,15 +41,11 @@ def zeros(shape, dtype=None, name=None):
 
 Now, notice there is an example demonstrating how this function can be used from Python. Now, to contribute an implementation for this function in Keras Sharp, please open up the Keras Sharp project in Visual Studio:
 
+![](https://github.com/cesarsouza/keras-sharp/blob/master/Docs/Wiki/tuto1.png)
 
+Now, open the files TensorFlowBackend.cs in the Keras Sharp project, and TensorFlowBackendTest.cs in the Unit Tests project. Then, proceed to convert the Python usage example above into C# and add it as a unit test in the TensorFlowBackendTest.cs file:
 
-Now, open the files TensorFlowBackend.cs in the Keras Sharp project, and TensorFlowBackendTest.cs in the Unit Tests project:
-
-
-Now, convert the Python usage example above into C# and add it as a unit test in the TensorFlowBackendTest.cs file:
-
-
-```
+```csharp
 [Test]
 public void zeros()
 {
@@ -75,6 +71,10 @@ public void zeros()
 }
 ```
 
+Which should end up looking like this:
+
+![](https://github.com/cesarsouza/keras-sharp/blob/master/Docs/Wiki/tuto2.png)
+
 Now, try to execute your unit test by pressing Ctrl+R, Ctrl+T: you will notice that the compilation will fail because the ```zeros``` method (or the method you are currently trying to implement) is not currently present in Keras Sharp, receiving a message similar to:
 
 ```
@@ -83,7 +83,7 @@ Error	CS1061	'TensorFlowBackend' does not contain a definition for 'zeros' and n
 
 Now, let's solve this error by going to the TensorFlowBackend.cs file in the main Keras Sharp project, and adding the following code based on the existing TensorFlow implementation already present in the Keras codebase:
 
-```
+```csharp
 /// <summary>
 ///   Instantiates an all-zeros variable and returns it.
 /// </summary>
@@ -107,14 +107,12 @@ public Tensor zeros(int[] shape, TFDataType dtype = Utils.DEFAULT_DTYPE, string 
 }
 ```
 
+Which should then look like this:
+
+![](https://github.com/cesarsouza/keras-sharp/blob/master/Docs/Wiki/tuto3.png)
 
 Now, let's go back to our unit test, click on its body and hit Ctrl+R, Ctrl+T again: the test should now pass, and you have just finished implementing your first TensorFlow method into C#!
 
+![](https://github.com/cesarsouza/keras-sharp/blob/master/Docs/Wiki/tuto4.png)
+
 In order to make your new contribution available to others, please take your time to submit your new code as a pull request into the framework issue tracker!
-
-Thanks!
-
-
-
-
-
