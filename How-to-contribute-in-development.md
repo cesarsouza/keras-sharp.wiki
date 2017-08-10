@@ -110,7 +110,7 @@ public Tensor zeros(int[] shape, TFDataType dtype = Utils.DEFAULT_DTYPE, string 
 
 Now, let's go back to our unit test, click on its body and hit Ctrl+R, Ctrl+T again: the test should now pass, and you have just finished implementing your first TensorFlow method into C#!
 
-Now, take your time to submit your new code as a pull request into the framework issue tracker.
+In order to make your new contribution available to others, please take your time to submit your new code as a pull request into the framework issue tracker!
 
 Thanks!
 
