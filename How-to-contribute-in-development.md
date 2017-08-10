@@ -43,5 +43,78 @@ Now, notice there is an example demonstrating how this function can be used from
 
 
 
+Now, open the files TensorFlowBackend.cs in the Keras Sharp project, and TensorFlowBackendTest.cs in the Unit Tests project:
+
+
+Now, convert the Python usage example above into C# and add it as a unit test in the TensorFlowBackendTest.cs file:
+
+
+```
+[Test]
+public void zeros()
+{
+    using (var K = new TensorFlowBackend())
+    {
+        #region doc_zeros
+        var kvar = K.zeros(new int[] { 3, 4 });
+        var a = K.eval(kvar); // new[,] {{ 0.,  0.,  0.,  0.},
+                              //         { 0.,  0.,  0.,  0.},
+                              //         { 0.,  0.,  0.,  0.}}
+        #endregion
+
+        float[,] actual = (float[,])a;
+        Assert.AreEqual(3, actual.Rows());
+        Assert.AreEqual(4, actual.Columns());
+
+        double[,] expected = new[,] {{ 0.0,  0.0,  0.0,  0.0},
+                                        { 0.0,  0.0,  0.0,  0.0},
+                                        { 0.0,  0.0,  0.0,  0.0}};
+
+        Assert.AreEqual(expected, actual);
+    }
+}
+```
+
+Now, try to execute your unit test by pressing Ctrl+R, Ctrl+T: you will notice that the compilation will fail because the ```zeros``` method (or the method you are currently trying to implement) is not currently present in Keras Sharp, receiving a message similar to:
+
+```
+Error	CS1061	'TensorFlowBackend' does not contain a definition for 'zeros' and no extension method 'zeros' accepting a first argument of type 'TensorFlowBackend' could be found (are you missing a using directive or an assembly reference?)
+```
+
+Now, let's solve this error by going to the TensorFlowBackend.cs file in the main Keras Sharp project, and adding the following code based on the existing TensorFlow implementation already present in the Keras codebase:
+
+```
+/// <summary>
+///   Instantiates an all-zeros variable and returns it.
+/// </summary>
+/// <param name="shape">Tuple of integers, shape of returned Keras variable.</param>
+/// <param name="dtype">Data type of returned Keras variable.</param>
+/// <param name="name">String, name of returned Keras variable.</param>
+/// <returns>A variable(including Keras metadata), filled with <c>0.0</c>.</returns>
+public Tensor zeros(int[] shape, TFDataType dtype = Utils.DEFAULT_DTYPE, string name = null)
+{
+    // The following is not necessary since C# is strongly typed:
+    // if dtype is None:
+    //     dtype = floatx()
+    // shape = tuple(map(int, shape))
+    // tf_dtype = _convert_string_dtype(dtype)
+
+    // However, we might have to perform other conversions of our own:
+    Type type = Utils.GetSystemType(dtype);
+    Array zeros = Array.CreateInstance(type, shape);
+
+    return this.variable(array: zeros, name: name);
+}
+```
+
+
+Now, let's go back to our unit test, click on its body and hit Ctrl+R, Ctrl+T again: the test should now pass, and you have just finished implementing your first TensorFlow method into C#!
+
+Now, take your time to submit your new code as a pull request into the framework issue tracker.
+
+Thanks!
+
+
+
 
 
