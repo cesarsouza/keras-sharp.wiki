@@ -2,6 +2,11 @@ Welcome to the keras-sharp wiki!
 
 This is the first page in the wiki while the project is being developed. Hopefully it should instruct you how to contribute in the development of Keras Sharp.
 
+# Configuring the development environment
+
+
+
+# Contributing TensorFlow backend implementations
 
 The workflow for a contribution is the following. First, please open the following link: 
  - https://github.com/fchollet/keras/blob/f65a56fb65062c8d14d215c9f4b1015b97cc5bf3/keras/backend/tensorflow_backend.py
