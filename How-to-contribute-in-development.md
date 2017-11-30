@@ -30,6 +30,9 @@ In Visual Studio, click on the ```Build -> Rebuild solution``` menu item to comp
 
 ![](https://github.com/cesarsouza/keras-sharp/blob/master/Docs/Wiki/rebuild.png)
 
+### 5) Voilà
+
+This is all that is required to start developing Keras#.
 
 
 # Contributing backend implementations
