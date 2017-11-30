@@ -4,6 +4,32 @@ This is the first page in the wiki while the project is being developed. Hopeful
 
 # Configuring the development environment
 
+### 1) Install Visual Studio 2017
+
+You can install [any version of Visual Studio 2017](https://www.visualstudio.com/downloads/), such as the free community edition.
+
+### 2) Clone the project
+
+![](https://github.com/cesarsouza/keras-sharp/blob/master/Docs/Wiki/cloning.png)
+
+You can clone the project using either the command line:
+```
+git clone https://github.com/cesarsouza/keras-sharp.git
+```
+or any visual client of your choice.
+
+### 3) Open the project
+
+To open the project in visual studio, double-click the ```Keras Sharp.sln``` file to open the project in Visual Studio
+
+![](https://github.com/cesarsouza/keras-sharp/blob/master/Docs/Wiki/opening.png)
+
+### 4) Build the project
+
+In Visual Studio, click on the ```Build -> Rebuild solution``` menu item to compile the project for the first time. All required NuGet packages (Accord.NET, CNTK and TensorFlow) will be installed automatically.
+
+![](https://github.com/cesarsouza/keras-sharp/blob/master/Docs/Wiki/rebuild.png)
+
 
 
 # Contributing backend implementations
